@@ -45,6 +45,11 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Test the browser build in Chromium
+        if: matrix.node == 24
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:browser
       - run: npm pack --dry-run
 
   windows:
