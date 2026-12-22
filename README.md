@@ -123,5 +123,8 @@ or a binding that records no version, is written as the bare id.
 
 ## Releases
 
+Each new GitHub release includes a browser archive with `profiler.js` and
+`worker.js`. See the [browser distribution instructions](browser/README.md#release-files).
+
 Merging a pull request that bumps the version in `package.json` publishes that version to npm
 and creates the GitHub release; see [CONTRIBUTING.md](CONTRIBUTING.md#releases).

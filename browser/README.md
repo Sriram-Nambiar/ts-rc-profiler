@@ -1,9 +1,10 @@
 # TypeScript profiler for the Playground
 
-A website can turn TypeScript text into a validated profile in a browser. The
-profiler parses the source and reads binding metadata. It never runs workload
-code or imports binding JavaScript. Visitors need no local tools or server
-that processes their source.
+A website can generate a validated Runtime Conditions profile directly in
+the browser. The website uses the browser API to fetch the required extension
+definitions and binding mappings, or supplies them from memory. The profiler
+uses these resources to statically analyze the TypeScript source and generate
+a validated profile without executing the submitted code.
 
 ## Try the demo
 
@@ -19,6 +20,16 @@ path, run again, then copy or download the YAML. Try replacing `base` in
 `path: base` with `getPath()` to see a source location and extraction error.
 The local server only serves static files. It maps package requests to the
 two reviewed 0.1.0 fixtures so the demo works without internet after setup.
+
+## Release files
+
+Download `ts-rc-profiler_v<version>_browser.tar.gz` and `SHA256SUMS` from
+the same [GitHub release](https://github.com/runtimeconditions/ts-rc-profiler/releases).
+Verify the archive against its entry in the checksum file, then extract
+`profiler.js` and `worker.js` into the same directory on your website.
+These two files contain the browser runtime. The Playground can serve them
+from its own origin. Binding resources are loaded separately as described
+under [binding selection](#binding-selection-and-offline-use).
 
 ## Use the module
 
@@ -82,7 +93,7 @@ network access. `generateProfile` resolves those names plus any explicit
 version is omitted the loader asks for latest, which can expose different
 generated class names. The reviewed examples use 0.1.0.
 
-The default host is [jsDelivr's npm CDN](https://cdn.jsdelivr.net/npm/@runtimeconditions/common-integrations@0.1.0/package.json).
+The default host for binding metadata is [jsDelivr's npm CDN](https://cdn.jsdelivr.net/npm/@runtimeconditions/common-integrations@0.1.0/package.json).
 Only package names, version selectors and resource paths go to that host.
 Set `baseURL` to an absolute URL for a trusted mirror that serves
 `<baseURL>/<package>@<selector>/<path>` with browser CORS access.
