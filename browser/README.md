@@ -93,7 +93,10 @@ network access. `generateProfile` resolves those names plus any explicit
 version is omitted the loader asks for latest, which can expose different
 generated class names. The reviewed examples use 0.1.0.
 
-The default host for binding metadata is [jsDelivr's npm CDN](https://cdn.jsdelivr.net/npm/@runtimeconditions/common-integrations@0.1.0/package.json).
+The default host for binding metadata is jsDelivr's npm CDN.
+The [package.json for common-integrations@0.1.0](https://cdn.jsdelivr.net/npm/@runtimeconditions/common-integrations@0.1.0/package.json)
+is one example. The loader builds URLs from the imported or explicitly
+selected packages and their resolved versions.
 Only package names, version selectors and resource paths go to that host.
 Set `baseURL` to an absolute URL for a trusted mirror that serves
 `<baseURL>/<package>@<selector>/<path>` with browser CORS access.
